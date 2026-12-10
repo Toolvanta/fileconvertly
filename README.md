@@ -11,7 +11,7 @@ The folder is `.` (repo root), but the live domain is fileconvertlab.netlify.app
 | Folder | `.` (repo root) |
 | Live URL | https://fileconvertlab.netlify.app |
 | Category | B. PDF & Documents |
-| Sister projects | PDF Studio (`apps/pdfweave`, pdfweave.netlify.app), Business Document Maker (`apps/dockit`, dockit.netlify.app), Office Letter Generator (`apps/letterkit`, letterkit.netlify.app), Printables (`apps/printkit`, printkit.netlify.app) |
+| Sister projects | PDF Studio (`apps/pdfweave`, pdfweave.netlify.app), Business Document Maker (`apps/dockit`, toolvanta-dockit.netlify.app), Office Letter Generator (`apps/letterkit`, letterkit.netlify.app), Printables (`apps/printkit`, toolvanta-printkit.netlify.app) |
 | Local dev port | 4131 (`npm run dev`, then http://localhost:4131) |
 | Tools ready | 0 of 24. Every page is a placeholder, so the live site shows only the coming-soon page |
 | Audience 1: developers and tech leads | Writing an ADR before a design review, linting `CHANGELOG.md` before a release, generating docs from `openapi.yaml`, writing a man page for a CLI, building a pandoc command they keep forgetting |
@@ -545,7 +545,7 @@ English stays at the root. Ten more locales live under prefixes: `es` Spanish, `
 - **Error pages:** custom 404 with a tool search field and the "Start from your file" drop strip that routes to the right tool.
 - **Performance:** `display: "swap"`; preload only Outfit 700; images AVIF or WebP with dimensions; all parsers and renderers loaded dynamically; workers for EPUB, DOCX and PDF parsing.
 - **Headers (`netlify.toml`):** keep the existing immutable cache for `/_next/static/*`, add it for `/brand/*` and `/samples/*`; HTML `max-age=0, must-revalidate`. Security: `Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com; img-src 'self' data: blob: https://www.google-analytics.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'` (`blob:` fonts for EPUB embedded fonts, `blob:` frames for sandboxed previews), plus `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
-- **Internal links:** each tool links 3 to 5 related tools, its group on home, and a sister site (PDF Margin Cropper to PDF Studio's Crop & Margins, DOCX to PDF to PDF Studio's Compress, the repo docs tools to Developer and Text Utilities at devutils.netlify.app).
+- **Internal links:** each tool links 3 to 5 related tools, its group on home, and a sister site (PDF Margin Cropper to PDF Studio's Crop & Margins, DOCX to PDF to PDF Studio's Compress, the repo docs tools to Developer and Text Utilities at toolvanta-devutils.netlify.app).
 - **Monitoring:** Search Console and Bing verification files; Lighthouse CI on home and the five P1 tools with 95+ thresholds; link checker on `out/` in CI; EPUBCheck run on generated EPUB fixtures.
 
 ## 8. On-page SEO
